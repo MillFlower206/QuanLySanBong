@@ -5,7 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 
 
-namespace QLSanBong.DTO
+namespace QuanLySanBong.DTO
 {
     public class TaiKhoanDTO
     {
