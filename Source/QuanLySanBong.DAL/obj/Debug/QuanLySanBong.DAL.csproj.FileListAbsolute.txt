@@ -1,0 +1,9 @@
+C:\Users\Admin\OneDrive - Hanoi Vocational College of Technology (HACTECH)\Nhom3_QuanLySanBong\Source\QuanLySanBong.DAL\bin\Debug\QuanLySanBong.DAL.dll
+C:\Users\Admin\OneDrive - Hanoi Vocational College of Technology (HACTECH)\Nhom3_QuanLySanBong\Source\QuanLySanBong.DAL\bin\Debug\QuanLySanBong.DAL.pdb
+C:\Users\Admin\OneDrive - Hanoi Vocational College of Technology (HACTECH)\Nhom3_QuanLySanBong\Source\QuanLySanBong.DAL\obj\Debug\QuanLySanBong.DAL.csproj.AssemblyReference.cache
+C:\Users\Admin\OneDrive - Hanoi Vocational College of Technology (HACTECH)\Nhom3_QuanLySanBong\Source\QuanLySanBong.DAL\obj\Debug\QuanLySanBong.DAL.csproj.CoreCompileInputs.cache
+C:\Users\Admin\OneDrive - Hanoi Vocational College of Technology (HACTECH)\Nhom3_QuanLySanBong\Source\QuanLySanBong.DAL\obj\Debug\QuanLySanBong.DAL.dll
+C:\Users\Admin\OneDrive - Hanoi Vocational College of Technology (HACTECH)\Nhom3_QuanLySanBong\Source\QuanLySanBong.DAL\obj\Debug\QuanLySanBong.DAL.pdb
+C:\Users\Admin\OneDrive - Hanoi Vocational College of Technology (HACTECH)\Nhom3_QuanLySanBong\Source\QuanLySanBong.DAL\bin\Debug\QLCV.GUI.dll
+C:\Users\Admin\OneDrive - Hanoi Vocational College of Technology (HACTECH)\Nhom3_QuanLySanBong\Source\QuanLySanBong.DAL\bin\Debug\QLCV.GUI.pdb
+C:\Users\Admin\OneDrive - Hanoi Vocational College of Technology (HACTECH)\Nhom3_QuanLySanBong\Source\QuanLySanBong.DAL\obj\Debug\QuanLySa.EBA136E1.Up2Date
