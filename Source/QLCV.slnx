@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="QLCV.GUI/QuanLySanBong.csproj" />
+  <Project Path="QuanLySanBong.BLL/QuanLySanBong.BLL.csproj" />
+  <Project Path="QuanLySanBong.DAL/QuanLySanBong.DAL.csproj" />
+  <Project Path="QuanLySanBong.GUI/QuanLySanBong.GUI.csproj" />
+</Solution>
