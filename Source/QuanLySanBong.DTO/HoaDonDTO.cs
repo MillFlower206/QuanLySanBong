@@ -1,24 +1,21 @@
-﻿using System;
+using System;
 
-namespace DTO
+namespace QuanLySanBong.DTO
 {
     public class HoaDonDTO
     {
         public int MaHoaDon { get; set; }
-        public int MaPhieuDat { get; set; }
-        public DateTime NgayLap { get; set; }
-        public decimal TienSan { get; set; }
-        public decimal PhuPhi { get; set; }
-        public decimal GiamGia { get; set; }
-        public decimal TongTien { get; set; }
-        public string PhuongThucThanhToan { get; set; }
-        public string TrangThai { get; set; }
+        public int MaCTD { get; set; }
+        public int MaTK { get; set; }
+        public DateTime NgayThanhToan { get; set; }
+        public decimal TienCocTru { get; set; }
+        public string PhuongThucTT { get; set; }
 
         public HoaDonDTO()
         {
-            NgayLap = DateTime.Now;
-            PhuongThucThanhToan = string.Empty;
-            TrangThai = string.Empty;
+            NgayThanhToan = DateTime.Now;
+            TienCocTru = 0m;
+            PhuongThucTT = "Tiền mặt";
         }
     }
 }
