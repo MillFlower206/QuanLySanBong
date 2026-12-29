@@ -1,17 +1,17 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlClient;
-using DTO;
+using QuanLySanBong.DTO;
 
-namespace DAL
+namespace QuanLySanBong.DAL
 {
     public class SanBongDAL
     {
-        private const string SpGetAll = "sp_SanBong_GetAll";
-        private const string SpInsert = "sp_SanBong_Insert";
-        private const string SpUpdate = "sp_SanBong_Update";
-        private const string SpDelete = "sp_SanBong_Delete";
+        private const string SpGetAll = "usp_SanBong_GetAll";
+        private const string SpInsert = "usp_SanBong_Insert";
+        private const string SpUpdate = "usp_SanBong_Update";
+        private const string SpDelete = "usp_SanBong_Delete";
 
         public List<SanBongDTO> MapDataTableToList(DataTable dt)
         {
@@ -21,18 +21,16 @@ namespace DAL
 
             foreach (DataRow row in dt.Rows)
             {
-                var item = new SanBongDTO();
-                item.MaSan = row["MaSan"] == DBNull.Value ? 0 : Convert.ToInt32(row["MaSan"]);
-                item.TenSan = row["TenSan"] == DBNull.Value ? string.Empty : row["TenSan"].ToString();
-                item.LoaiSan = row["LoaiSan"] == DBNull.Value ? string.Empty : row["LoaiSan"].ToString();
-                item.GiaTheoGio = row["GiaTheoGio"] == DBNull.Value ? 0m : Convert.ToDecimal(row["GiaTheoGio"]);
-                item.TrangThai = row["TrangThai"] == DBNull.Value ? string.Empty : row["TrangThai"].ToString();
-
-                if (dt.Columns.Contains("MoTa") && row["MoTa"] != DBNull.Value)
-                    item.MoTa = row["MoTa"].ToString();
-                else
-                    item.MoTa = string.Empty;
-
+                var item = new SanBongDTO
+                {
+                    MaSan = row["MaSan"] == DBNull.Value ? 0 : Convert.ToInt32(row["MaSan"]),
+                    TenSan = row["TenSan"] == DBNull.Value ? string.Empty : row["TenSan"].ToString(),
+                    LoaiSan = row["LoaiSan"] == DBNull.Value ? string.Empty : row["LoaiSan"].ToString(),
+                    TrangThai = row["TrangThai"] == DBNull.Value ? string.Empty : row["TrangThai"].ToString(),
+                    GhiChu = (dt.Columns.Contains("GhiChu") && row["GhiChu"] != DBNull.Value)
+                        ? row["GhiChu"].ToString()
+                        : string.Empty
+                };
                 result.Add(item);
             }
 
@@ -66,16 +64,10 @@ namespace DAL
             {
                 cmd.CommandType = CommandType.StoredProcedure;
                 cmd.Parameters.Add("@TenSan", SqlDbType.NVarChar, 100).Value = sb.TenSan ?? string.Empty;
-                cmd.Parameters.Add("@LoaiSan", SqlDbType.NVarChar, 50).Value = sb.LoaiSan ?? string.Empty;
-
-                var pGia = cmd.Parameters.Add("@GiaTheoGio", SqlDbType.Decimal);
-                pGia.Precision = 18;
-                pGia.Scale = 2;
-                pGia.Value = sb.GiaTheoGio;
-
-                cmd.Parameters.Add("@TrangThai", SqlDbType.NVarChar, 50).Value = sb.TrangThai ?? string.Empty;
-                cmd.Parameters.Add("@MoTa", SqlDbType.NVarChar, 255).Value =
-                    string.IsNullOrEmpty(sb.MoTa) ? (object)DBNull.Value : sb.MoTa;
+                cmd.Parameters.Add("@LoaiSan", SqlDbType.NVarChar, 50).Value = sb.LoaiSan ?? "Sân 5 người";
+                cmd.Parameters.Add("@TrangThai", SqlDbType.NVarChar, 50).Value = sb.TrangThai ?? "Hoạt động";
+                cmd.Parameters.Add("@GhiChu", SqlDbType.NVarChar, 255).Value =
+                    string.IsNullOrEmpty(sb.GhiChu) ? (object)DBNull.Value : sb.GhiChu;
 
                 conn.Open();
                 return cmd.ExecuteNonQuery() > 0;
@@ -92,16 +84,10 @@ namespace DAL
                 cmd.CommandType = CommandType.StoredProcedure;
                 cmd.Parameters.Add("@MaSan", SqlDbType.Int).Value = sb.MaSan;
                 cmd.Parameters.Add("@TenSan", SqlDbType.NVarChar, 100).Value = sb.TenSan ?? string.Empty;
-                cmd.Parameters.Add("@LoaiSan", SqlDbType.NVarChar, 50).Value = sb.LoaiSan ?? string.Empty;
-
-                var pGia = cmd.Parameters.Add("@GiaTheoGio", SqlDbType.Decimal);
-                pGia.Precision = 18;
-                pGia.Scale = 2;
-                pGia.Value = sb.GiaTheoGio;
-
-                cmd.Parameters.Add("@TrangThai", SqlDbType.NVarChar, 50).Value = sb.TrangThai ?? string.Empty;
-                cmd.Parameters.Add("@MoTa", SqlDbType.NVarChar, 255).Value =
-                    string.IsNullOrEmpty(sb.MoTa) ? (object)DBNull.Value : sb.MoTa;
+                cmd.Parameters.Add("@LoaiSan", SqlDbType.NVarChar, 50).Value = sb.LoaiSan ?? "Sân 5 người";
+                cmd.Parameters.Add("@TrangThai", SqlDbType.NVarChar, 50).Value = sb.TrangThai ?? "Hoạt động";
+                cmd.Parameters.Add("@GhiChu", SqlDbType.NVarChar, 255).Value =
+                    string.IsNullOrEmpty(sb.GhiChu) ? (object)DBNull.Value : sb.GhiChu;
 
                 conn.Open();
                 return cmd.ExecuteNonQuery() > 0;
