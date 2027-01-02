@@ -1,6 +1,0 @@
-<Solution>
-  <Project Path="QuanLySanBong.DTO/QuanLySanBong.DTO.csproj" />
-  <Project Path="QuanLySanBong.DAL/QuanLySanBong.DAL.csproj" Id="6eabcc2a-3a0d-427b-be95-820cb89a1bc4" />
-  <Project Path="QuanLySanBong.BLL/QuanLySanBong.BLL.csproj" Id="eab0b108-b515-40b1-85ee-a33181cd0b1d" />
-  <Project Path="QuanLySanBong.GUI/QuanLySanBong.GUI.csproj" Id="0c7c20bf-7af9-4aa7-9d59-704298fb597b" />
-</Solution>
